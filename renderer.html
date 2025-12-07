@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brainrot Viewer</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background: #1a1a1a;
+      color: #fff;
+      height: 50px;
+      overflow: hidden;
+    }
+
+    body.collapsed {
+      height: 50px;
+    }
+
+    .header {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 10px;
+      background: #2a2a2a;
+      border-bottom: 1px solid #3a3a3a;
+    }
+
+    body.collapsed .header {
+      display: none;
+    }
+
+    .expand-container {
+      display: none;
+      height: 50px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #2a2a2a;
+    }
+
+    body.collapsed .expand-container {
+      display: flex;
+    }
+
+    body:not(.collapsed) .expand-container {
+      display: none;
+    }
+
+    #expand-btn {
+      padding: 6px 12px;
+      background: #4a4a4a;
+      color: #fff;
+      border: 1px solid #5a5a5a;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    #expand-btn:hover {
+      background: #5a5a5a;
+    }
+
+    button {
+      padding: 8px 16px;
+      background: #4a4a4a;
+      color: #fff;
+      border: 1px solid #5a5a5a;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button.icon-button {
+      padding: 8px;
+      width: 40px;
+      height: 40px;
+    }
+
+    button.icon-button img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    button:hover {
+      background: #5a5a5a;
+    }
+
+    button:active {
+      background: #3a3a3a;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <button id="instagram-btn" class="icon-button">
+      <img src="icons/reels logo.png" alt="Instagram">
+    </button>
+    <button id="tiktok-btn" style="display: none;">TikTok</button>
+    <button id="youtube-btn" class="icon-button">
+      <img src="icons/ytshorts.png" alt="YouTube Shorts">
+    </button>
+    <button id="subwaysurfers-btn">Subway Surfers</button>
+    <button id="hide-btn">Hide</button>
+  </div>
+
+  <div class="expand-container">
+    <button id="expand-btn">Expand</button>
+  </div>
+
+  <script>
+    document.getElementById('instagram-btn').addEventListener('click', () => {
+      window.electronAPI.switchSite('instagram');
+    });
+
+    document.getElementById('tiktok-btn').addEventListener('click', () => {
+      window.electronAPI.switchSite('tiktok');
+    });
+
+    document.getElementById('youtube-btn').addEventListener('click', () => {
+      window.electronAPI.switchSite('youtube');
+    });
+
+    document.getElementById('subwaysurfers-btn').addEventListener('click', () => {
+      window.electronAPI.switchSite('subwaysurfers');
+    });
+
+    document.getElementById('hide-btn').addEventListener('click', () => {
+      window.electronAPI.hideWindow();
+    });
+
+    document.getElementById('expand-btn').addEventListener('click', () => {
+      window.electronAPI.expandWindow();
+    });
+
+    // Listen for window state changes from main process
+    window.electronAPI.onWindowCollapsed((collapsed) => {
+      if (collapsed) {
+        document.body.classList.add('collapsed');
+      } else {
+        document.body.classList.remove('collapsed');
+      }
+    });
+  </script>
+</body>
+</html>
+
